@@ -27,8 +27,11 @@ class PricingCalculatorTest {
         "10.00, 0, regular, , 0.00",
         "10.00, 1, regular, SAVE10, 0.00",
         "10.00, 1, unknown, UNKNOWN, 10.00",
+        "10.00, 1, , , 10.00",
         "11.05, 1, vip, , 9.95",
-        "1010.00, 1, regular, SAVE10, 1000.00"
+        "1010.00, 1, regular, SAVE10, 1000.00",
+        "1010.01, 1, regular, SAVE10, 980.01",
+        "1250.00, 1, regular, SAVE20PERCENT, 1000.00"
     })
     void appliesDiscountsInOrder(
             BigDecimal price, int quantity, String customerType, String couponCode, BigDecimal expected) {
@@ -36,6 +39,22 @@ class PricingCalculatorTest {
                 List.of(new LineItem(price, quantity)), customerType, couponCode);
 
         assertThat(total).isEqualTo(expected);
+    }
+
+    @Test
+    void roundsOnlyAfterAddingAllDiscountedLines() {
+        LineItem item = new LineItem(new BigDecimal("0.01"), 11);
+
+        BigDecimal total = calculator.calculateOrderTotal(List.of(item, item), "regular", null);
+
+        assertThat(total).isEqualTo(new BigDecimal("0.21"));
+    }
+
+    @Test
+    void returnsZeroForAnEmptyOrderEvenWithAFixedDiscount() {
+        BigDecimal total = calculator.calculateOrderTotal(List.of(), "regular", "SAVE10");
+
+        assertThat(total).isEqualTo(new BigDecimal("0.00"));
     }
 
     @Test
