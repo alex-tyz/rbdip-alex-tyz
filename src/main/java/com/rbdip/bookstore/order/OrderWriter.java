@@ -22,7 +22,7 @@ class OrderWriter {
         String address = request.customerAddress();
         String phone = request.customerPhone();
         customerRepository.insertIfAbsent(fullName, address, phone);
-        Customer customer = customerRepository.findByFullNameAndAddressAndPhone(fullName, address, phone);
+        Customer customer = customerRepository.findByContactDetails(fullName, address, phone);
         Order order = orderRepository.save(new Order(customer, "new"));
 
         for (ResolvedItem item : items) {
