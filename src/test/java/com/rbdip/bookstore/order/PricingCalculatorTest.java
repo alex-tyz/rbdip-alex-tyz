@@ -22,6 +22,11 @@ class PricingCalculatorTest {
         "100.00, 1, vip, SAVE10, 80.00",
         "100.00, 1, wholesale, SAVE20PERCENT, 68.00",
         "7.00, 1, regular, SAVE10, 0.00",
+        "-10.00, 1, regular, , 0.00",
+        "10.00, -1, regular, , 0.00",
+        "10.00, 0, regular, , 0.00",
+        "10.00, 1, regular, SAVE10, 0.00",
+        "10.00, 1, unknown, UNKNOWN, 10.00",
         "11.05, 1, vip, , 9.95",
         "1010.00, 1, regular, SAVE10, 1000.00"
     })
